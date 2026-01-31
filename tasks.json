@@ -54,7 +54,7 @@
       "id": "6",
       "title": "Add task comments feature",
       "description": "Allow Surfside and Coral to leave comments on tasks for async communication.",
-      "status": "in_progress",
+      "status": "done",
       "priority": "medium",
       "comments": [
         {
@@ -65,7 +65,93 @@
         }
       ],
       "createdAt": "2026-01-30T14:00:00.000Z",
-      "updatedAt": "2026-01-31T08:35:05.477Z"
+      "updatedAt": "2026-01-31T08:38:23.024Z"
+    },
+    {
+      "title": "Make a fork of https://github.com/EribertoLopez/thought_to_table",
+      "description": "- create tasks for the following plan generated\n- create a plan to \n   - refactor the code to use the anthropic api key that is used for coral\n   - create a coral tool that will allow surfside to send a slash command and the parameters and recipe link\n   - create a UI or template message that will allow the user to see the recipe ingrediant list and planned quantity prior to adding to cart \n\n-",
+      "status": "done",
+      "priority": "high",
+      "id": "35b2554b-e0cd-4572-be73-5843b690ec37",
+      "createdAt": "2026-01-31T09:12:59.834Z",
+      "updatedAt": "2026-01-31T09:12:59.834Z"
+    },
+    {
+      "id": "468b3d33-74fd-4951-b0f8-bb18f2744f0a",
+      "title": "LLM Router Optimization - Revisit llama3.1:8b Setup",
+      "description": "The local llama3.1:8b router didn't perform well. Investigate:\n- Model quantization/optimization options\n- Larger local models (llama3.1:70b if hardware allows)\n- Alternative local models (Mistral, Phi-3, etc.)\n- Prompt engineering for better local model performance\n- Hybrid routing rules refinement",
+      "status": "backlog",
+      "priority": "low",
+      "comments": [],
+      "createdAt": "2026-01-31T09:17:05.000Z",
+      "updatedAt": "2026-01-31T09:17:05.000Z"
+    },
+    {
+      "id": "705d5728-7229-4264-a47c-ea7466b769ad",
+      "title": "Refactor thought_to_table to use Anthropic API",
+      "description": "Replace OpenAI client with Anthropic Claude API.\n\nTasks:\n- [ ] Replace OpenAI client initialization with Anthropic\n- [ ] Update parse_recipe_with_claude() to use Claude\n- [ ] Update scale_recipe() to use Claude\n- [ ] Update analyze_recipe() in anthro_test.py\n- [ ] Test with sample recipe URL\n\nAPI key: Use ANTHROPIC_API_KEY from Coral's environment",
+      "status": "done",
+      "priority": "high",
+      "comments": [
+        {
+          "id": "refactor-1",
+          "text": "Refactored main.py and anthro_test.py to use Anthropic Claude API instead of OpenAI. Created README, .env.example. Needs ANTHROPIC_API_KEY in .env to test.",
+          "author": "coral",
+          "createdAt": "2026-01-31T09:20:14.000Z"
+        },
+        {
+          "id": "refactor-complete",
+          "text": "✅ Complete! Added walmart_cart.py with full browser automation. Pushed to GitHub.",
+          "author": "coral",
+          "createdAt": "2026-01-31T09:23:34.000Z"
+        }
+      ],
+      "createdAt": "2026-01-31T09:17:57.000Z",
+      "updatedAt": "2026-01-31T09:17:57.000Z"
+    },
+    {
+      "id": "3b82ab37-4685-4605-896c-dcd143ca6c28",
+      "title": "Create Coral slash command for recipe-to-cart",
+      "description": "Build an OpenClaw skill/tool that allows Surfside to:\n\n/recipe <url> [servings]\n\nExample:\n/recipe https://bonappetit.com/recipe/loaded-scalloped-potatoes 7\n\nThe command should:\n1. Accept recipe URL and optional servings count\n2. Call the refactored thought_to_table\n3. Return formatted shopping list preview\n4. Wait for confirmation before adding to cart",
+      "status": "done",
+      "priority": "high",
+      "comments": [],
+      "createdAt": "2026-01-31T09:17:57.000Z",
+      "updatedAt": "2026-01-31T09:17:57.000Z"
+    },
+    {
+      "id": "99278003-fdc9-413e-b994-224ef6e535b3",
+      "title": "Create recipe preview UI/template message",
+      "description": "Design a clean message template showing:\n\n📝 **Recipe:** [name]\n🍽️ **Scaled for:** X servings\n💰 **Estimated cost:** $XX.XX\n\n**Shopping List:**\n• Item 1 - qty - $price\n• Item 2 - qty - $price\n...\n\n**Storage Tips:**\n• Tip 1\n• Tip 2\n\n[✅ Add to Cart] [❌ Cancel]\n\nConsider:\n- Platform formatting (WhatsApp vs Discord)\n- Inline buttons if supported\n- Fallback for text-only",
+      "status": "done",
+      "priority": "medium",
+      "comments": [
+        {
+          "id": "template-done",
+          "text": "✅ Created templates.js with WhatsApp, Discord, and Plain formats. Added --format flag to recipe-scaler. Features: cost estimates, compact shopping list with checkboxes, condensed instructions.",
+          "author": "coral",
+          "createdAt": "2026-01-31T10:40:00.000Z"
+        }
+      ],
+      "createdAt": "2026-01-31T09:17:57.000Z",
+      "updatedAt": "2026-01-31T10:03:57.135Z"
+    },
+    {
+      "id": "d513519f-ad71-44b1-8e5a-55599044b936",
+      "title": "Improve Walmart product search accuracy",
+      "description": "Current issues from TODOs in main.py:\n- Queries and item selection need improvement\n- Search should return top 3-5 items and pick most relevant\n- Shopping list has simplified terms vs scaled ingredients\n\nIdeas:\n- Use Claude to generate better search queries\n- Implement product ranking/scoring\n- Add fuzzy matching for ingredient names",
+      "status": "in-progress",
+      "priority": "medium",
+      "comments": [
+        {
+          "id": "search-improved",
+          "text": "✅ Major improvements to ingredient parsing:\n- Fixed \"1 and 1/2\" pattern parsing\n- Added ingredient pattern matching for common items\n- Better handling of color+noun patterns\n- Removed parentheticals and asterisks\n- Cleaner Walmart search queries",
+          "author": "coral",
+          "createdAt": "2026-01-31T10:50:00.000Z"
+        }
+      ],
+      "createdAt": "2026-01-31T09:17:57.000Z",
+      "updatedAt": "2026-01-31T10:03:58.326Z"
     }
   ]
 }
