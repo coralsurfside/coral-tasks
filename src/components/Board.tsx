@@ -1,0 +1,140 @@
+"use client";
+
+import { useState, useEffect } from "react";
+import { Task, TaskStatus, COLUMNS } from "@/types/task";
+import { Column } from "./Column";
+import { NewTaskForm } from "./NewTaskForm";
+
+export function Board() {
+  const [tasks, setTasks] = useState<Task[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [showNewTaskForm, setShowNewTaskForm] = useState(false);
+
+  const fetchTasks = async () => {
+    try {
+      const response = await fetch("/api/tasks");
+      const data = await response.json();
+      setTasks(data);
+    } catch (error) {
+      console.error("Failed to fetch tasks:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchTasks();
+  }, []);
+
+  const handleCreateTask = async (
+    taskData: Omit<Task, "id" | "createdAt" | "updatedAt">
+  ) => {
+    try {
+      const response = await fetch("/api/tasks", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(taskData),
+      });
+      if (response.ok) {
+        const newTask = await response.json();
+        setTasks((prev) => [...prev, newTask]);
+        setShowNewTaskForm(false);
+      }
+    } catch (error) {
+      console.error("Failed to create task:", error);
+    }
+  };
+
+  const handleUpdateTask = async (id: string, updates: Partial<Task>) => {
+    try {
+      const response = await fetch(`/api/tasks/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(updates),
+      });
+      if (response.ok) {
+        const updatedTask = await response.json();
+        setTasks((prev) =>
+          prev.map((task) => (task.id === id ? updatedTask : task))
+        );
+      }
+    } catch (error) {
+      console.error("Failed to update task:", error);
+    }
+  };
+
+  const handleDeleteTask = async (id: string) => {
+    try {
+      const response = await fetch(`/api/tasks/${id}`, {
+        method: "DELETE",
+      });
+      if (response.ok) {
+        setTasks((prev) => prev.filter((task) => task.id !== id));
+      }
+    } catch (error) {
+      console.error("Failed to delete task:", error);
+    }
+  };
+
+  const getTasksByStatus = (status: TaskStatus) =>
+    tasks.filter((task) => task.status === status);
+
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center h-64">
+        <div className="animate-pulse text-slate-400">Loading tasks...</div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-2xl font-bold text-slate-900">Coral Tasks</h1>
+          <p className="text-slate-500 text-sm mt-1">
+            Surfside + Coral collaboration board
+          </p>
+        </div>
+        <button
+          onClick={() => setShowNewTaskForm(true)}
+          className="flex items-center gap-2 px-4 py-2 bg-seafoam text-white rounded-lg hover:bg-seafoam-600 transition-colors font-medium shadow-sm"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            className="h-5 w-5"
+            viewBox="0 0 20 20"
+            fill="currentColor"
+          >
+            <path
+              fillRule="evenodd"
+              d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z"
+              clipRule="evenodd"
+            />
+          </svg>
+          New Task
+        </button>
+      </div>
+
+      {showNewTaskForm && (
+        <NewTaskForm
+          onSubmit={handleCreateTask}
+          onCancel={() => setShowNewTaskForm(false)}
+        />
+      )}
+
+      <div className="flex gap-6 overflow-x-auto pb-4">
+        {COLUMNS.map((column) => (
+          <Column
+            key={column.id}
+            id={column.id}
+            title={column.title}
+            tasks={getTasksByStatus(column.id)}
+            onUpdateTask={handleUpdateTask}
+            onDeleteTask={handleDeleteTask}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}

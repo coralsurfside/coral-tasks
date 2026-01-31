@@ -1,0 +1,58 @@
+{
+  "tasks": [
+    {
+      "id": "1",
+      "title": "Set up project infrastructure",
+      "description": "Initialize the Coral Tasks board with Next.js, TypeScript, and Tailwind CSS. Configure the development environment.",
+      "status": "done",
+      "priority": "high",
+      "createdAt": "2026-01-30T09:00:00.000Z",
+      "updatedAt": "2026-01-31T10:30:00.000Z"
+    },
+    {
+      "id": "2",
+      "title": "Implement task filtering",
+      "description": "Add ability to filter tasks by priority level. Include visual indicators for each priority.",
+      "status": "in_progress",
+      "priority": "medium",
+      "createdAt": "2026-01-30T10:00:00.000Z",
+      "updatedAt": "2026-01-31T08:00:00.000Z"
+    },
+    {
+      "id": "3",
+      "title": "Add drag-and-drop support",
+      "description": "Allow tasks to be dragged between columns for easier status updates.",
+      "status": "todo",
+      "priority": "medium",
+      "createdAt": "2026-01-30T11:00:00.000Z",
+      "updatedAt": "2026-01-30T11:00:00.000Z"
+    },
+    {
+      "id": "4",
+      "title": "Design mobile responsive layout",
+      "description": "Ensure the task board works well on mobile devices with a vertical column layout.",
+      "status": "todo",
+      "priority": "low",
+      "createdAt": "2026-01-30T12:00:00.000Z",
+      "updatedAt": "2026-01-30T12:00:00.000Z"
+    },
+    {
+      "id": "5",
+      "title": "Research database options",
+      "description": "Investigate PostgreSQL, SQLite, or other database solutions for persistent storage. Consider Prisma as ORM.",
+      "status": "backlog",
+      "priority": "low",
+      "createdAt": "2026-01-30T13:00:00.000Z",
+      "updatedAt": "2026-01-30T13:00:00.000Z"
+    },
+    {
+      "id": "6",
+      "title": "Add task comments feature",
+      "description": "Allow Surfside and Coral to leave comments on tasks for async communication.",
+      "status": "backlog",
+      "priority": "medium",
+      "createdAt": "2026-01-30T14:00:00.000Z",
+      "updatedAt": "2026-01-30T14:00:00.000Z"
+    }
+  ]
+}
