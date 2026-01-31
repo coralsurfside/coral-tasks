@@ -16,7 +16,7 @@
       "status": "in_progress",
       "priority": "medium",
       "createdAt": "2026-01-30T10:00:00.000Z",
-      "updatedAt": "2026-01-31T08:00:00.000Z"
+      "updatedAt": "2026-01-31T08:31:05.341Z"
     },
     {
       "id": "3",
@@ -25,25 +25,7 @@
       "status": "todo",
       "priority": "medium",
       "createdAt": "2026-01-30T11:00:00.000Z",
-      "updatedAt": "2026-01-30T11:00:00.000Z"
-    },
-    {
-      "id": "4",
-      "title": "Design mobile responsive layout",
-      "description": "Ensure the task board works well on mobile devices with a vertical column layout.",
-      "status": "todo",
-      "priority": "low",
-      "createdAt": "2026-01-30T12:00:00.000Z",
-      "updatedAt": "2026-01-30T12:00:00.000Z"
-    },
-    {
-      "id": "5",
-      "title": "Research database options",
-      "description": "Investigate PostgreSQL, SQLite, or other database solutions for persistent storage. Consider Prisma as ORM.",
-      "status": "backlog",
-      "priority": "low",
-      "createdAt": "2026-01-30T13:00:00.000Z",
-      "updatedAt": "2026-01-30T13:00:00.000Z"
+      "updatedAt": "2026-01-31T08:26:01.571Z"
     },
     {
       "id": "6",
@@ -52,7 +34,7 @@
       "status": "backlog",
       "priority": "medium",
       "createdAt": "2026-01-30T14:00:00.000Z",
-      "updatedAt": "2026-01-30T14:00:00.000Z"
+      "updatedAt": "2026-01-31T08:30:44.677Z"
     }
   ]
 }

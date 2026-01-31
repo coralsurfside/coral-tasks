@@ -1,14 +1,24 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Task, TaskStatus, COLUMNS } from "@/types/task";
+import { Task, TaskStatus, TaskPriority, COLUMNS } from "@/types/task";
 import { Column } from "./Column";
 import { NewTaskForm } from "./NewTaskForm";
+
+type PriorityFilter = "all" | TaskPriority;
+
+const PRIORITY_FILTERS: { value: PriorityFilter; label: string }[] = [
+  { value: "all", label: "All" },
+  { value: "high", label: "High" },
+  { value: "medium", label: "Medium" },
+  { value: "low", label: "Low" },
+];
 
 export function Board() {
   const [tasks, setTasks] = useState<Task[]>([]);
   const [loading, setLoading] = useState(true);
   const [showNewTaskForm, setShowNewTaskForm] = useState(false);
+  const [priorityFilter, setPriorityFilter] = useState<PriorityFilter>("all");
 
   const fetchTasks = async () => {
     try {
@@ -76,8 +86,13 @@ export function Board() {
     }
   };
 
+  const filteredTasks =
+    priorityFilter === "all"
+      ? tasks
+      : tasks.filter((task) => task.priority === priorityFilter);
+
   const getTasksByStatus = (status: TaskStatus) =>
-    tasks.filter((task) => task.status === status);
+    filteredTasks.filter((task) => task.status === status);
 
   if (loading) {
     return (
@@ -122,6 +137,30 @@ export function Board() {
           onCancel={() => setShowNewTaskForm(false)}
         />
       )}
+
+      <div className="flex items-center gap-2">
+        <span className="text-sm text-slate-500 font-medium">Filter by priority:</span>
+        <div className="flex gap-1">
+          {PRIORITY_FILTERS.map((filter) => (
+            <button
+              key={filter.value}
+              onClick={() => setPriorityFilter(filter.value)}
+              className={`px-3 py-1.5 text-sm font-medium rounded-md transition-colors ${
+                priorityFilter === filter.value
+                  ? "bg-seafoam text-white"
+                  : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+              }`}
+            >
+              {filter.label}
+            </button>
+          ))}
+        </div>
+        {priorityFilter !== "all" && (
+          <span className="text-xs text-slate-400 ml-2">
+            Showing {filteredTasks.length} of {tasks.length} tasks
+          </span>
+        )}
+      </div>
 
       <div className="flex gap-6 overflow-x-auto pb-4">
         {COLUMNS.map((column) => (
