@@ -1,6 +1,6 @@
 import { promises as fs } from "fs";
 import path from "path";
-import { Task, TasksData } from "@/types/task";
+import { Task, TasksData, Comment, CommentAuthor } from "@/types/task";
 
 const DATA_FILE = path.join(process.cwd(), "tasks.json");
 
@@ -66,4 +66,30 @@ export async function deleteTask(id: string): Promise<boolean> {
   tasks.splice(index, 1);
   await writeTasks(tasks);
   return true;
+}
+
+export async function addCommentToTask(
+  taskId: string,
+  comment: { text: string; author: CommentAuthor }
+): Promise<Task | null> {
+  const tasks = await readTasks();
+  const index = tasks.findIndex((task) => task.id === taskId);
+  if (index === -1) return null;
+
+  const newComment: Comment = {
+    id: crypto.randomUUID(),
+    text: comment.text,
+    author: comment.author,
+    createdAt: new Date().toISOString(),
+  };
+
+  // Ensure comments array exists
+  if (!tasks[index].comments) {
+    tasks[index].comments = [];
+  }
+
+  tasks[index].comments.push(newComment);
+  tasks[index].updatedAt = new Date().toISOString();
+  await writeTasks(tasks);
+  return tasks[index];
 }

@@ -11,6 +11,7 @@ interface ColumnProps {
   onUpdateTask: (id: string, updates: Partial<Task>) => void;
   onDeleteTask: (id: string) => void;
   onMoveTask: (taskId: string, newStatus: TaskStatus) => void;
+  onOpenTaskModal: (task: Task) => void;
 }
 
 const columnIcons: Record<TaskStatus, React.ReactNode> = {
@@ -60,6 +61,7 @@ export function Column({
   onUpdateTask,
   onDeleteTask,
   onMoveTask,
+  onOpenTaskModal,
 }: ColumnProps) {
   const [isDragOver, setIsDragOver] = useState(false);
 
@@ -113,6 +115,7 @@ export function Column({
               task={task}
               onUpdate={onUpdateTask}
               onDelete={onDeleteTask}
+              onOpenModal={onOpenTaskModal}
             />
           ))
         )}

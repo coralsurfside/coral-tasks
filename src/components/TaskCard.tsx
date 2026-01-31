@@ -7,6 +7,7 @@ interface TaskCardProps {
   task: Task;
   onUpdate: (id: string, updates: Partial<Task>) => void;
   onDelete: (id: string) => void;
+  onOpenModal: (task: Task) => void;
 }
 
 const priorityColors: Record<TaskPriority, string> = {
@@ -21,7 +22,7 @@ const priorityLabels: Record<TaskPriority, string> = {
   high: "High",
 };
 
-export function TaskCard({ task, onUpdate, onDelete }: TaskCardProps) {
+export function TaskCard({ task, onUpdate, onDelete, onOpenModal }: TaskCardProps) {
   const [isEditing, setIsEditing] = useState(false);
   const [editTitle, setEditTitle] = useState(task.title);
   const [editDescription, setEditDescription] = useState(task.description);
@@ -120,13 +121,22 @@ export function TaskCard({ task, onUpdate, onDelete }: TaskCardProps) {
     );
   }
 
+  const handleCardClick = (e: React.MouseEvent) => {
+    // Don't open modal if clicking on buttons or during drag
+    if ((e.target as HTMLElement).closest("button")) return;
+    onOpenModal(task);
+  };
+
+  const commentCount = task.comments?.length || 0;
+
   return (
     <div
       draggable={!isEditing}
       onDragStart={handleDragStart}
       onDragEnd={handleDragEnd}
-      className={`bg-white rounded-lg shadow-sm border border-slate-200 p-4 hover:shadow-md transition-all group cursor-grab active:cursor-grabbing ${
-        isDragging ? "opacity-50 shadow-lg scale-105" : ""
+      onClick={handleCardClick}
+      className={`bg-white rounded-lg shadow-sm border border-slate-200 p-4 hover:shadow-md transition-all group cursor-pointer ${
+        isDragging ? "opacity-50 shadow-lg scale-105 cursor-grabbing" : ""
       }`}
     >
       <div className="flex items-start justify-between gap-2">
@@ -145,9 +155,23 @@ export function TaskCard({ task, onUpdate, onDelete }: TaskCardProps) {
         </p>
       )}
       <div className="mt-3 flex items-center justify-between">
-        <span className="text-xs text-slate-400">
-          Updated {formatDate(task.updatedAt)}
-        </span>
+        <div className="flex items-center gap-3">
+          <span className="text-xs text-slate-400">
+            Updated {formatDate(task.updatedAt)}
+          </span>
+          {commentCount > 0 && (
+            <span className="flex items-center gap-1 text-xs text-slate-400">
+              <svg className="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor">
+                <path
+                  fillRule="evenodd"
+                  d="M18 10c0 3.866-3.582 7-8 7a8.841 8.841 0 01-4.083-.98L2 17l1.338-3.123C2.493 12.767 2 11.434 2 10c0-3.866 3.582-7 8-7s8 3.134 8 7zM7 9H5v2h2V9zm8 0h-2v2h2V9zM9 9h2v2H9V9z"
+                  clipRule="evenodd"
+                />
+              </svg>
+              {commentCount}
+            </span>
+          )}
+        </div>
         <div className="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
           <button
             onClick={() => setIsEditing(true)}

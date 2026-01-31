@@ -1,5 +1,13 @@
 export type TaskStatus = "backlog" | "todo" | "in_progress" | "done";
 export type TaskPriority = "low" | "medium" | "high";
+export type CommentAuthor = "surfside" | "coral";
+
+export interface Comment {
+  id: string;
+  text: string;
+  author: CommentAuthor;
+  createdAt: string;
+}
 
 export interface Task {
   id: string;
@@ -7,6 +15,7 @@ export interface Task {
   description: string;
   status: TaskStatus;
   priority: TaskPriority;
+  comments: Comment[];
   createdAt: string;
   updatedAt: string;
 }

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getTaskById, updateTask, deleteTask } from "@/lib/tasks";
-import { TaskStatus, TaskPriority } from "@/types/task";
+import { getTaskById, updateTask, deleteTask, addCommentToTask } from "@/lib/tasks";
+import { TaskStatus, TaskPriority, CommentAuthor } from "@/types/task";
 
 interface RouteParams {
   params: { id: string };
@@ -24,8 +24,29 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
 export async function PATCH(request: NextRequest, { params }: RouteParams) {
   try {
     const body = await request.json();
-    const { title, description, status, priority } = body;
+    const { title, description, status, priority, newComment } = body;
 
+    // Handle adding a new comment
+    if (newComment) {
+      const validAuthors: CommentAuthor[] = ["surfside", "coral"];
+      if (
+        typeof newComment.text === "string" &&
+        newComment.text.trim() &&
+        validAuthors.includes(newComment.author)
+      ) {
+        const updatedTask = await addCommentToTask(params.id, {
+          text: newComment.text.trim(),
+          author: newComment.author,
+        });
+        if (!updatedTask) {
+          return NextResponse.json({ error: "Task not found" }, { status: 404 });
+        }
+        return NextResponse.json(updatedTask);
+      }
+      return NextResponse.json({ error: "Invalid comment data" }, { status: 400 });
+    }
+
+    // Handle regular task updates
     const updates: Record<string, unknown> = {};
 
     if (title !== undefined) updates.title = title;

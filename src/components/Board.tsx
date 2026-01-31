@@ -1,9 +1,10 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Task, TaskStatus, TaskPriority, COLUMNS } from "@/types/task";
+import { Task, TaskStatus, TaskPriority, COLUMNS, Comment } from "@/types/task";
 import { Column } from "./Column";
 import { NewTaskForm } from "./NewTaskForm";
+import { TaskModal } from "./TaskModal";
 
 type PriorityFilter = "all" | TaskPriority;
 
@@ -19,6 +20,7 @@ export function Board() {
   const [loading, setLoading] = useState(true);
   const [showNewTaskForm, setShowNewTaskForm] = useState(false);
   const [priorityFilter, setPriorityFilter] = useState<PriorityFilter>("all");
+  const [selectedTask, setSelectedTask] = useState<Task | null>(null);
 
   const fetchTasks = async () => {
     try {
@@ -124,6 +126,39 @@ export function Board() {
     }
   };
 
+  const handleOpenTaskModal = (task: Task) => {
+    setSelectedTask(task);
+  };
+
+  const handleCloseTaskModal = () => {
+    setSelectedTask(null);
+  };
+
+  const handleAddComment = async (
+    taskId: string,
+    comment: Omit<Comment, "id" | "createdAt">
+  ) => {
+    try {
+      const response = await fetch(`/api/tasks/${taskId}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ newComment: comment }),
+      });
+      if (response.ok) {
+        const updatedTask = await response.json();
+        setTasks((prev) =>
+          prev.map((task) => (task.id === taskId ? updatedTask : task))
+        );
+        // Update the selected task if it's the one we just commented on
+        if (selectedTask?.id === taskId) {
+          setSelectedTask(updatedTask);
+        }
+      }
+    } catch (error) {
+      console.error("Failed to add comment:", error);
+    }
+  };
+
   const filteredTasks =
     priorityFilter === "all"
       ? tasks
@@ -210,9 +245,18 @@ export function Board() {
             onUpdateTask={handleUpdateTask}
             onDeleteTask={handleDeleteTask}
             onMoveTask={handleMoveTask}
+            onOpenTaskModal={handleOpenTaskModal}
           />
         ))}
       </div>
+
+      {selectedTask && (
+        <TaskModal
+          task={selectedTask}
+          onClose={handleCloseTaskModal}
+          onAddComment={handleAddComment}
+        />
+      )}
     </div>
   );
 }
