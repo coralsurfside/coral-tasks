@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { Task, TaskStatus } from "@/types/task";
 import { TaskCard } from "./TaskCard";
 
@@ -9,6 +10,7 @@ interface ColumnProps {
   tasks: Task[];
   onUpdateTask: (id: string, updates: Partial<Task>) => void;
   onDeleteTask: (id: string) => void;
+  onMoveTask: (taskId: string, newStatus: TaskStatus) => void;
 }
 
 const columnIcons: Record<TaskStatus, React.ReactNode> = {
@@ -57,9 +59,41 @@ export function Column({
   tasks,
   onUpdateTask,
   onDeleteTask,
+  onMoveTask,
 }: ColumnProps) {
+  const [isDragOver, setIsDragOver] = useState(false);
+
+  const handleDragOver = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = "move";
+    setIsDragOver(true);
+  };
+
+  const handleDragLeave = (e: React.DragEvent<HTMLDivElement>) => {
+    // Only set to false if we're leaving the column itself, not a child
+    if (e.currentTarget === e.target || !e.currentTarget.contains(e.relatedTarget as Node)) {
+      setIsDragOver(false);
+    }
+  };
+
+  const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    setIsDragOver(false);
+    const taskId = e.dataTransfer.getData("text/plain");
+    if (taskId) {
+      onMoveTask(taskId, id);
+    }
+  };
+
   return (
-    <div className="flex flex-col bg-slate-50 rounded-xl p-4 min-w-[300px] max-w-[350px] flex-1">
+    <div
+      onDragOver={handleDragOver}
+      onDragLeave={handleDragLeave}
+      onDrop={handleDrop}
+      className={`flex flex-col bg-slate-50 rounded-xl p-4 min-w-[300px] max-w-[350px] flex-1 transition-all ${
+        isDragOver ? "bg-seafoam-50 ring-2 ring-seafoam ring-opacity-50" : ""
+      }`}
+    >
       <div className="flex items-center gap-2 mb-4">
         <span className="text-seafoam">{columnIcons[id]}</span>
         <h2 className="font-semibold text-slate-700">{title}</h2>

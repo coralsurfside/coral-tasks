@@ -86,6 +86,44 @@ export function Board() {
     }
   };
 
+  const handleMoveTask = async (taskId: string, newStatus: TaskStatus) => {
+    // Find the task to check if status actually changed
+    const task = tasks.find((t) => t.id === taskId);
+    if (!task || task.status === newStatus) {
+      return; // No change needed
+    }
+
+    // Optimistically update the UI
+    setTasks((prev) =>
+      prev.map((t) => (t.id === taskId ? { ...t, status: newStatus } : t))
+    );
+
+    try {
+      const response = await fetch(`/api/tasks/${taskId}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status: newStatus }),
+      });
+      if (response.ok) {
+        const updatedTask = await response.json();
+        setTasks((prev) =>
+          prev.map((t) => (t.id === taskId ? updatedTask : t))
+        );
+      } else {
+        // Revert on failure
+        setTasks((prev) =>
+          prev.map((t) => (t.id === taskId ? { ...t, status: task.status } : t))
+        );
+      }
+    } catch (error) {
+      console.error("Failed to move task:", error);
+      // Revert on error
+      setTasks((prev) =>
+        prev.map((t) => (t.id === taskId ? { ...t, status: task.status } : t))
+      );
+    }
+  };
+
   const filteredTasks =
     priorityFilter === "all"
       ? tasks
@@ -171,6 +209,7 @@ export function Board() {
             tasks={getTasksByStatus(column.id)}
             onUpdateTask={handleUpdateTask}
             onDeleteTask={handleDeleteTask}
+            onMoveTask={handleMoveTask}
           />
         ))}
       </div>

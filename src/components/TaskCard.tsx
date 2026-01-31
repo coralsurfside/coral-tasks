@@ -27,6 +27,17 @@ export function TaskCard({ task, onUpdate, onDelete }: TaskCardProps) {
   const [editDescription, setEditDescription] = useState(task.description);
   const [editPriority, setEditPriority] = useState(task.priority);
   const [editStatus, setEditStatus] = useState(task.status);
+  const [isDragging, setIsDragging] = useState(false);
+
+  const handleDragStart = (e: React.DragEvent<HTMLDivElement>) => {
+    e.dataTransfer.setData("text/plain", task.id);
+    e.dataTransfer.effectAllowed = "move";
+    setIsDragging(true);
+  };
+
+  const handleDragEnd = () => {
+    setIsDragging(false);
+  };
 
   const handleSave = () => {
     onUpdate(task.id, {
@@ -110,7 +121,14 @@ export function TaskCard({ task, onUpdate, onDelete }: TaskCardProps) {
   }
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-slate-200 p-4 hover:shadow-md transition-shadow group">
+    <div
+      draggable={!isEditing}
+      onDragStart={handleDragStart}
+      onDragEnd={handleDragEnd}
+      className={`bg-white rounded-lg shadow-sm border border-slate-200 p-4 hover:shadow-md transition-all group cursor-grab active:cursor-grabbing ${
+        isDragging ? "opacity-50 shadow-lg scale-105" : ""
+      }`}
+    >
       <div className="flex items-start justify-between gap-2">
         <h3 className="font-medium text-slate-900 text-sm leading-snug">
           {task.title}

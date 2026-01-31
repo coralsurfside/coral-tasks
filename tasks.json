@@ -13,19 +13,19 @@
       "id": "2",
       "title": "Implement task filtering",
       "description": "Add ability to filter tasks by priority level. Include visual indicators for each priority.",
-      "status": "in_progress",
+      "status": "done",
       "priority": "medium",
       "createdAt": "2026-01-30T10:00:00.000Z",
-      "updatedAt": "2026-01-31T08:31:05.341Z"
+      "updatedAt": "2026-01-31T08:33:15.112Z"
     },
     {
       "id": "3",
       "title": "Add drag-and-drop support",
       "description": "Allow tasks to be dragged between columns for easier status updates.",
-      "status": "todo",
+      "status": "in_progress",
       "priority": "medium",
       "createdAt": "2026-01-30T11:00:00.000Z",
-      "updatedAt": "2026-01-31T08:26:01.571Z"
+      "updatedAt": "2026-01-31T08:33:15.137Z"
     },
     {
       "id": "6",
