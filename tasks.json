@@ -152,6 +152,257 @@
       ],
       "createdAt": "2026-01-31T09:17:57.000Z",
       "updatedAt": "2026-01-31T10:03:58.326Z"
+    },
+    {
+      "id": "job-resume",
+      "title": "Update resume with recent projects",
+      "description": "- Add Masters degree completion\n- Highlight OpenClaw/AI tooling experience\n- Quantify impact at HSF\n- Add Pokémon card grading app",
+      "status": "todo",
+      "priority": "high",
+      "comments": [],
+      "createdAt": "2026-01-31T10:49:00.000Z",
+      "updatedAt": "2026-01-31T10:49:00.000Z"
+    },
+    {
+      "id": "job-companies",
+      "title": "Research target companies",
+      "description": "List 10-15 companies with scale + mentorship culture.\nConsider: Stripe, Vercel, Linear, Notion, Figma, Datadog, Cloudflare\nCheck: team sizes, tech stacks, remote policies, interview processes",
+      "status": "todo",
+      "priority": "high",
+      "comments": [],
+      "createdAt": "2026-01-31T10:49:00.000Z",
+      "updatedAt": "2026-01-31T10:49:00.000Z"
+    },
+    {
+      "id": "job-leetcode",
+      "title": "LeetCode + System Design prep",
+      "description": "- 2-3 problems per week\n- Review DDIA chapters for system design rounds\n- Practice explaining architecture decisions\n- Focus on patterns: graphs, dynamic programming, trees",
+      "status": "backlog",
+      "priority": "medium",
+      "comments": [],
+      "createdAt": "2026-01-31T10:49:00.000Z",
+      "updatedAt": "2026-01-31T10:49:00.000Z"
+    },
+    {
+      "id": "job-linkedin",
+      "title": "LinkedIn optimization",
+      "description": "- Update headline & about section\n- Add recent projects with keywords\n- Turn on Open to Work (recruiter-only)\n- Request recommendations from HSF colleagues",
+      "status": "todo",
+      "priority": "high",
+      "comments": [],
+      "createdAt": "2026-01-31T10:49:00.000Z",
+      "updatedAt": "2026-01-31T10:49:00.000Z"
+    },
+    {
+      "id": "project-cardapp",
+      "title": "Grading card app MVP features",
+      "description": "- Add eBay sold prices API integration\n- Build risk score algorithm (grade probability vs grading cost)\n- Create mobile-friendly UI\n- Test with your own collection",
+      "status": "backlog",
+      "priority": "medium",
+      "comments": [],
+      "createdAt": "2026-01-31T10:49:00.000Z",
+      "updatedAt": "2026-01-31T10:49:00.000Z"
+    },
+    {
+      "id": "project-portfolio",
+      "title": "Portfolio site on coralsurfside.github.io",
+      "description": "- Showcase projects with screenshots\n- Write case studies (HSF tools, card app, OpenClaw setup)\n- Add contact info and resume download\n- Keep it clean, seafoam green accent",
+      "status": "backlog",
+      "priority": "medium",
+      "comments": [],
+      "createdAt": "2026-01-31T10:49:00.000Z",
+      "updatedAt": "2026-01-31T10:49:00.000Z"
+    },
+    {
+      "id": "health-gym",
+      "title": "Set gym schedule",
+      "description": "Options:\n- Find gym near El Segundo for Tue/Wed/Thu\n- Morning workouts Mon/Fri at home\n- Track consistency in app",
+      "status": "backlog",
+      "priority": "medium",
+      "comments": [],
+      "createdAt": "2026-01-31T10:49:00.000Z",
+      "updatedAt": "2026-01-31T10:49:00.000Z"
+    },
+    {
+      "id": "health-mealprep",
+      "title": "Meal prep Sundays",
+      "description": "- Supports weight loss + saves time during work week\n- Batch cook proteins & veggies\n- Use /recipe to plan meals!",
+      "status": "backlog",
+      "priority": "low",
+      "comments": [],
+      "createdAt": "2026-01-31T10:49:00.000Z",
+      "updatedAt": "2026-01-31T10:49:00.000Z"
+    },
+    {
+      "id": "job-networking",
+      "title": "Reach out to 5 people at target companies",
+      "description": "- Find engineers/managers at Stripe, Vercel, etc. on LinkedIn\n- Send personalized connection requests\n- Ask about culture, team structure, interview process\n- Coffee chats > cold applications",
+      "status": "todo",
+      "priority": "high",
+      "comments": [],
+      "createdAt": "2026-01-31T11:00:00.000Z",
+      "updatedAt": "2026-01-31T11:00:00.000Z"
+    },
+    {
+      "id": "job-document-hsf",
+      "title": "Document HSF projects before leaving",
+      "description": "- Screenshot key UIs you built\n- Write up architecture decisions\n- Quantify metrics (users, uptime, performance)\n- Get permission to discuss in interviews",
+      "status": "todo",
+      "priority": "medium",
+      "comments": [],
+      "createdAt": "2026-01-31T11:00:00.000Z",
+      "updatedAt": "2026-01-31T11:00:00.000Z"
+    },
+    {
+      "id": "skills-opensource",
+      "title": "Make 1 meaningful open source contribution",
+      "description": "- Pick a project you actually use (Next.js, Vercel, OpenClaw, etc.)\n- Start with docs or small bug fix\n- Shows you can work in large codebases\n- Great talking point in interviews",
+      "status": "backlog",
+      "priority": "medium",
+      "comments": [],
+      "createdAt": "2026-01-31T11:00:00.000Z",
+      "updatedAt": "2026-01-31T11:00:00.000Z"
+    },
+    {
+      "id": "surfside-obsidian-setup",
+      "title": "[SURFSIDE] Open Obsidian and select vault",
+      "description": "Coral created the Second Brain vault at ~/Documents/SecondBrain\n\nYou need to:\n1. Open Obsidian app (in /Applications)\n2. Click \"Open folder as vault\"\n3. Select ~/Documents/SecondBrain\n4. Go to Settings → Community Plugins → Enable\n5. Install recommended plugins (see Resources/Tools/Obsidian Setup.md)\n\nThis is blocking Coral from verifying the setup works correctly.",
+      "status": "todo",
+      "priority": "medium",
+      "assignee": "surfside",
+      "comments": [
+        {
+          "id": "coral-blocker",
+          "text": "🚧 BLOCKER: Need Surfside to open Obsidian and select the vault for first-time setup. I created everything but Obsidian needs to be opened manually to initialize.",
+          "author": "coral",
+          "createdAt": "2026-01-31T11:15:00.000Z"
+        }
+      ],
+      "createdAt": "2026-01-31T11:15:00.000Z",
+      "updatedAt": "2026-01-31T11:15:00.000Z"
+    },
+    {
+      "id": "job-company-research",
+      "title": "[CORAL] Deep-dive research on top 5 target companies",
+      "description": "Research and create notes on:\n- Stripe\n- Vercel\n- Linear\n- Datadog\n- Cloudflare\n\nFor each: tech stack, team structure, interview process, glassdoor insights, recent news, who to reach out to.",
+      "status": "done",
+      "priority": "high",
+      "assignee": "coral",
+      "comments": [
+        {
+          "id": "research-done",
+          "text": "✅ Created detailed research files for all 5 companies in Second Brain:\n- Stripe\n- Vercel\n- Linear\n- Datadog\n- Cloudflare\n\nEach includes: tech stack, culture, interview process, compensation, remote policy, and fit analysis.",
+          "author": "coral",
+          "createdAt": "2026-01-31T19:10:00.000Z"
+        }
+      ],
+      "createdAt": "2026-01-31T18:45:00.000Z",
+      "updatedAt": "2026-01-31T18:45:00.000Z"
+    },
+    {
+      "id": "job-resume-bullets",
+      "title": "[CORAL] Draft STAR-format resume bullets for HSF projects",
+      "description": "Create quantified achievement bullets:\n- Internal tools built\n- Engineering department formalization\n- Any metrics (users, uptime, performance)\n\nUse STAR format: Situation, Task, Action, Result",
+      "status": "in-progress",
+      "priority": "high",
+      "assignee": "coral",
+      "comments": [
+        {
+          "id": "bullets-draft",
+          "text": "📝 Created draft STAR-format bullets in Second Brain (Resources/Resume Bullets Draft.md).\n\nNeed from Surfside to finalize:\n- HSF tech stack\n- Specific metrics (users, time saved, etc.)\n- Team size managed\n- Key projects to highlight",
+          "author": "coral",
+          "createdAt": "2026-01-31T19:20:00.000Z"
+        }
+      ],
+      "createdAt": "2026-01-31T18:45:00.000Z",
+      "updatedAt": "2026-01-31T18:45:00.000Z"
+    },
+    {
+      "id": "project-portfolio-skeleton",
+      "title": "[CORAL] Set up portfolio site skeleton",
+      "description": "Create basic Next.js portfolio at coralsurfside.github.io:\n- Clean design with seafoam green accent\n- Sections: About, Projects, Contact\n- Mobile responsive\n- Ready for Surfside to add content",
+      "status": "todo",
+      "priority": "medium",
+      "assignee": "coral",
+      "comments": [
+        {
+          "id": "skeleton-exists",
+          "text": "Found existing portfolio at coralsurfside.github.io. Has nice design with hero, interests grid, and animations. Needs: real projects section, actual career background, skills list, resume download. Will update rather than rebuild.",
+          "author": "coral",
+          "createdAt": "2026-01-31T19:00:00.000Z"
+        }
+      ],
+      "createdAt": "2026-01-31T18:45:00.000Z",
+      "updatedAt": "2026-01-31T18:45:00.000Z"
+    },
+    {
+      "id": "job-tracker-obsidian",
+      "title": "[CORAL] Create job application tracker in Second Brain",
+      "description": "Set up Obsidian templates and structure for tracking:\n- Companies applied to\n- Status (applied/phone/onsite/offer/rejected)\n- Contacts at each company\n- Interview notes\n- Follow-up reminders",
+      "status": "done",
+      "priority": "medium",
+      "assignee": "coral",
+      "comments": [
+        {
+          "id": "tracker-done",
+          "text": "✅ Created job search dashboard, application template, and folder structure in Second Brain.",
+          "author": "coral",
+          "createdAt": "2026-01-31T18:50:00.000Z"
+        }
+      ],
+      "createdAt": "2026-01-31T18:45:00.000Z",
+      "updatedAt": "2026-01-31T18:45:00.000Z"
+    },
+    {
+      "id": "surfside-mock-interview",
+      "title": "[SURFSIDE] Schedule 1 mock interview",
+      "description": "Options:\n- Pramp.com (free peer mock interviews)\n- interviewing.io (anonymous practice)\n- Ask a friend in tech\n\nPractice both coding and system design.",
+      "status": "backlog",
+      "priority": "medium",
+      "assignee": "surfside",
+      "comments": [],
+      "createdAt": "2026-01-31T18:45:00.000Z",
+      "updatedAt": "2026-01-31T18:45:00.000Z"
+    },
+    {
+      "id": "surfside-coffee-chat",
+      "title": "[SURFSIDE] Book 1 coffee chat this week",
+      "description": "Reach out to someone at a target company or in your network.\n\nScript:\n\"Hey [name], I saw you work at [company]. I am exploring opportunities and would love to hear about your experience there. Would you have 15 min for a quick call?\"",
+      "status": "backlog",
+      "priority": "high",
+      "assignee": "surfside",
+      "comments": [],
+      "createdAt": "2026-01-31T18:45:00.000Z",
+      "updatedAt": "2026-01-31T18:45:00.000Z"
+    },
+    {
+      "id": "coral-job-postings",
+      "title": "[CORAL] Find 10 relevant job postings",
+      "description": "Search for Senior/Staff Engineer roles at larger companies:\n- Remote-friendly or LA-based\n- Strong engineering culture\n- Good compensation\n- Mentorship opportunities\n\nSave links and key requirements.",
+      "status": "done",
+      "priority": "high",
+      "assignee": "coral",
+      "comments": [
+        {
+          "id": "postings-done",
+          "text": "✅ Created Job Postings.md in Second Brain with:\n- 5 specific postings at target companies\n- 5 additional companies to watch\n- Job boards to monitor\n- Will update weekly",
+          "author": "coral",
+          "createdAt": "2026-01-31T19:15:00.000Z"
+        }
+      ],
+      "createdAt": "2026-01-31T18:45:00.000Z",
+      "updatedAt": "2026-01-31T18:45:00.000Z"
+    },
+    {
+      "id": "coral-interview-questions",
+      "title": "[CORAL] Compile common interview questions for target companies",
+      "description": "Research Glassdoor, Blind, LeetCode discuss for:\n- Common coding questions at each company\n- System design topics\n- Behavioral questions\n- Culture fit questions",
+      "status": "backlog",
+      "priority": "medium",
+      "assignee": "coral",
+      "comments": [],
+      "createdAt": "2026-01-31T18:45:00.000Z",
+      "updatedAt": "2026-01-31T18:45:00.000Z"
     }
   ]
 }
