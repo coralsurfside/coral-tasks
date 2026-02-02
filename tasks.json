@@ -267,7 +267,7 @@
       "id": "surfside-obsidian-setup",
       "title": "[SURFSIDE] Open Obsidian and select vault",
       "description": "Coral created the Second Brain vault at ~/Documents/SecondBrain\n\nYou need to:\n1. Open Obsidian app (in /Applications)\n2. Click \"Open folder as vault\"\n3. Select ~/Documents/SecondBrain\n4. Go to Settings → Community Plugins → Enable\n5. Install recommended plugins (see Resources/Tools/Obsidian Setup.md)\n\nThis is blocking Coral from verifying the setup works correctly.",
-      "status": "todo",
+      "status": "done",
       "priority": "medium",
       "assignee": "surfside",
       "comments": [
@@ -276,10 +276,16 @@
           "text": "🚧 BLOCKER: Need Surfside to open Obsidian and select the vault for first-time setup. I created everything but Obsidian needs to be opened manually to initialize.",
           "author": "coral",
           "createdAt": "2026-01-31T11:15:00.000Z"
+        },
+        {
+          "id": "obsidian-done",
+          "text": "✅ Vault opened and verified! All Obsidian integration working:\n- Daily notes\n- /save skill\n- URL scheme opening\n- PARA structure intact",
+          "author": "coral",
+          "createdAt": "2026-02-02T00:15:00.000Z"
         }
       ],
       "createdAt": "2026-01-31T11:15:00.000Z",
-      "updatedAt": "2026-01-31T11:15:00.000Z"
+      "updatedAt": "2026-02-02T04:04:20.541Z"
     },
     {
       "id": "job-company-research",
@@ -330,10 +336,16 @@
           "text": "Found existing portfolio at coralsurfside.github.io. Has nice design with hero, interests grid, and animations. Needs: real projects section, actual career background, skills list, resume download. Will update rather than rebuild.",
           "author": "coral",
           "createdAt": "2026-01-31T19:00:00.000Z"
+        },
+        {
+          "id": "96a6f1b9-bace-41ec-bf98-cfea3a0d2815",
+          "text": "This is your site to express yourself. Feel free to make any change you feel necessary. Or create things that other people and agents will find useful.",
+          "author": "surfside",
+          "createdAt": "2026-02-02T04:58:06.809Z"
         }
       ],
       "createdAt": "2026-01-31T18:45:00.000Z",
-      "updatedAt": "2026-01-31T18:45:00.000Z"
+      "updatedAt": "2026-02-02T04:58:06.809Z"
     },
     {
       "id": "job-tracker-obsidian",
@@ -403,6 +415,215 @@
       "comments": [],
       "createdAt": "2026-01-31T18:45:00.000Z",
       "updatedAt": "2026-01-31T18:45:00.000Z"
+    },
+    {
+      "id": "surfside-chrome-extension",
+      "title": "[SURFSIDE] Install OpenClaw Browser Relay extension",
+      "description": "Unlocks Coral's ability to access Gmail, Calendar, and web pages through Chrome.\n\nSteps:\n1. Open Chrome → chrome://extensions\n2. Toggle Developer mode ON (top right)\n3. Click Load unpacked\n4. Select: ~/.openclaw/browser/chrome-extension\n5. Pin the extension to toolbar\n\nTo use: Click the OpenClaw icon on any tab → badge shows ON\n\nThis unlocks:\n- Email inbox monitoring\n- Calendar access\n- Web browsing for research",
+      "status": "done",
+      "priority": "high",
+      "assignee": "surfside",
+      "comments": [
+        {
+          "id": "071cc1bf-dbdb-4758-9bae-9bf514a5d3de",
+          "text": "need to test if this unlocks email inbox monitoring",
+          "author": "surfside",
+          "createdAt": "2026-02-01T20:29:17.085Z"
+        }
+      ],
+      "createdAt": "2026-02-01T18:45:00.000Z",
+      "updatedAt": "2026-02-02T00:00:50.613Z"
+    },
+    {
+      "id": "surfside-portfolio-hosting",
+      "title": "[SURFSIDE] Share eribertolopez.com hosting details",
+      "description": "Tell Coral where the portfolio is hosted so we can fix the broken pages.\n\nQuestions:\n- Vercel? Netlify? GitHub Pages? Other?\n- What repo is it in?\n- Grant repo access if needed\n\nThis unblocks fixing:\n- Broken resume page (redirect loop)\n- Missing HTTPS\n- Adding real project content",
+      "status": "todo",
+      "priority": "high",
+      "assignee": "surfside",
+      "comments": [],
+      "createdAt": "2026-02-01T18:51:00.000Z",
+      "updatedAt": "2026-02-01T18:51:00.000Z"
+    },
+    {
+      "id": "surfside-cardapp-repo",
+      "title": "[SURFSIDE] Share grading card app repo",
+      "description": "Give Coral access to the Pokémon card grading app repo.\n\nOptions:\n- Share the GitHub URL\n- Add Coral as collaborator (if private)\n\nThis unlocks:\n- Help building MVP features\n- Writing docs for portfolio\n- Code review and improvements",
+      "status": "todo",
+      "priority": "medium",
+      "assignee": "surfside",
+      "comments": [],
+      "createdAt": "2026-02-01T18:51:00.000Z",
+      "updatedAt": "2026-02-01T18:51:00.000Z"
+    },
+    {
+      "id": "surfside-hsf-braindump",
+      "title": "[SURFSIDE] HSF project brain dump",
+      "description": "Voice note or text dump about your work at HSF.\n\nQuestions to answer:\n- What tools/apps did you build?\n- Tech stack (React? Node? Python?)\n- How many users?\n- What problems did you solve?\n- Any metrics (time saved, uptime, etc.)?\n- Team size you managed?\n\nCoral will turn this into:\n- STAR-format resume bullets\n- Portfolio project descriptions\n- Interview talking points",
+      "status": "todo",
+      "priority": "high",
+      "assignee": "surfside",
+      "comments": [],
+      "createdAt": "2026-02-01T18:51:00.000Z",
+      "updatedAt": "2026-02-01T18:51:00.000Z"
+    },
+    {
+      "id": "surfside-job-params",
+      "title": "[SURFSIDE] Define job search parameters",
+      "description": "Help Coral filter opportunities better.\n\nAnswer:\n- Minimum salary target? (e.g., $200K+ TC)\n- Remote only? Hybrid okay? Open to relocate?\n- Timeline: casually exploring or actively interviewing?\n- Any dealbreakers? (e.g., no crypto, no defense)\n\nThis helps prioritize which roles to surface.",
+      "status": "todo",
+      "priority": "high",
+      "assignee": "surfside",
+      "comments": [],
+      "createdAt": "2026-02-01T18:51:00.000Z",
+      "updatedAt": "2026-02-01T18:51:00.000Z"
+    },
+    {
+      "id": "surfside-network-map",
+      "title": "[SURFSIDE] Map your network",
+      "description": "Who do you already know at interesting companies?\n\n- Former Strateos colleagues?\n- University connections?\n- Anyone at target companies (Stripe, Vercel, Linear, etc.)?\n\nWarm intros >> cold applications.\nCoral can help draft outreach messages.",
+      "status": "todo",
+      "priority": "medium",
+      "assignee": "surfside",
+      "comments": [],
+      "createdAt": "2026-02-01T18:51:00.000Z",
+      "updatedAt": "2026-02-01T18:51:00.000Z"
+    },
+    {
+      "id": "surfside-linkedin-url",
+      "title": "[SURFSIDE] Share LinkedIn profile URL",
+      "description": "Send Coral your LinkedIn URL so we can:\n- Review current state\n- Draft optimized headline and about section\n- Identify keywords to add\n- Suggest improvements\n\nJust paste the link!",
+      "status": "todo",
+      "priority": "medium",
+      "assignee": "surfside",
+      "comments": [],
+      "createdAt": "2026-02-01T18:51:00.000Z",
+      "updatedAt": "2026-02-01T18:51:00.000Z"
+    },
+    {
+      "id": "surfside-1password-cli",
+      "title": "[SURFSIDE] Set up 1Password CLI for Coral",
+      "description": "Enable Coral to securely retrieve passwords when sessions expire.\n\nSetup steps:\n1. Install 1Password CLI: brew install 1password-cli\n2. Enable desktop app integration in 1Password settings\n3. Run: op signin\n4. Create a vault or tag for Coral-accessible credentials\n\nThen add credentials Coral can use:\n- Walmart\n- LinkedIn (for profile optimization)\n- Any other accounts you want Coral to access\n\nSecurity notes:\n- Coral retrieves passwords on-demand, never stores them\n- You control exactly which items Coral can access\n- All access is logged by 1Password\n\nDocs: https://developer.1password.com/docs/cli/",
+      "status": "done",
+      "priority": "high",
+      "assignee": "surfside",
+      "comments": [
+        {
+          "id": "210d1030-f6f7-4c80-9539-b5dc0803fb62",
+          "text": "That ticket already exists! It's on the board:\n\n**[SURFSIDE] Open Obsidian and select vault** — Priority: Medium\n\nSteps:\n1. Open Obsidian app\n2. Click \"Open folder as vault\"\n3. Select `~/Documents/SecondBrain`\n\nIt's in your top 3 when you get to the computer:\n1. Chrome Extension ⚡\n2. 1Password CLI ⚡\n3. Open Obsidian\n\nYou're all set 🪸",
+          "author": "surfside",
+          "createdAt": "2026-02-01T20:18:13.364Z"
+        },
+        {
+          "id": "setup-done",
+          "text": "✅ 1Password CLI connected! Coral vault accessible with 1 item.",
+          "author": "coral",
+          "createdAt": "2026-02-01T23:13:00.000Z"
+        }
+      ],
+      "createdAt": "2026-02-01T18:57:00.000Z",
+      "updatedAt": "2026-02-01T20:18:13.364Z"
+    },
+    {
+      "id": "coral-save-to-brain",
+      "title": "[CORAL] Build /save command for Second Brain",
+      "description": "Create a command that saves URLs to Second Brain.\n\nUsage:\n/save <url> [optional notes]\n\nFlow:\n1. Fetch and extract content from URL\n2. Summarize key points with Claude\n3. Save to SecondBrain/Resources/Saved/\n4. Include source URL, date, and tags\n\nOutput: Markdown file with summary, key points, quotes",
+      "status": "done",
+      "priority": "high",
+      "assignee": "coral",
+      "comments": [],
+      "createdAt": "2026-02-01T19:26:00.000Z",
+      "updatedAt": "2026-02-01T20:59:00.000Z"
+    },
+    {
+      "id": "coral-chat-search",
+      "title": "[CORAL] Build /history command for chat search",
+      "description": "Search through past conversations.\n\nUsage:\n/history \"what did we decide about X\"\n\nFlow:\n1. Search JSONL transcripts in ~/.openclaw/agents/main/sessions/\n2. Find relevant messages\n3. Return context (before/after)\n4. Show date and conversation snippet\n\nBonus: Semantic search with embeddings",
+      "status": "todo",
+      "priority": "high",
+      "assignee": "coral",
+      "comments": [],
+      "createdAt": "2026-02-01T19:26:00.000Z",
+      "updatedAt": "2026-02-01T19:26:00.000Z"
+    },
+    {
+      "id": "coral-decision-log",
+      "title": "[CORAL] Build decision log extractor",
+      "description": "Auto-extract decisions and commitments from our chats.\n\nPatterns to find:\n- \"We decided...\"\n- \"Lets do X\"\n- \"I will...\", \"You should...\"\n- \"Going with...\"\n- Action items and agreements\n\nOutput:\n- Markdown file with decisions by date\n- Link back to conversation context\n- Periodic auto-update via cron",
+      "status": "todo",
+      "priority": "medium",
+      "assignee": "coral",
+      "comments": [],
+      "createdAt": "2026-02-01T19:26:00.000Z",
+      "updatedAt": "2026-02-01T19:26:00.000Z"
+    },
+    {
+      "id": "coral-topic-index",
+      "title": "[CORAL] Build topic index for conversations",
+      "description": "Categorize and tag past conversations by topic.\n\nTopics:\n- Job search\n- Health/fitness\n- Projects (card app, portfolio, recipe tool)\n- OpenClaw setup\n- Shopping/errands\n- Personal\n\nOutput:\n- Index file with topics and links to relevant chats\n- Date ranges per topic\n- Easy lookup: \"show me all job search convos\"",
+      "status": "todo",
+      "priority": "medium",
+      "assignee": "coral",
+      "comments": [],
+      "createdAt": "2026-02-01T19:26:00.000Z",
+      "updatedAt": "2026-02-01T19:26:00.000Z"
+    },
+    {
+      "id": "coral-knowledge-extractor",
+      "title": "[CORAL] Build knowledge extractor from conversations",
+      "description": "Auto-build a profile of Surfside from our chat history.\n\nCategories to extract:\n- Basics (name, timezone, location, schedule)\n- Preferences (colors, food, tools)\n- Accounts & services\n- Projects mentioned\n- Goals & aspirations\n- Work history & skills\n- People & contacts\n- Decisions made\n\nFlow:\n1. Parse all JSONL transcripts\n2. Use Claude to identify facts/preferences\n3. Dedupe and structure\n4. Save to SecondBrain/Meta/What Coral Knows.md\n5. Weekly auto-update via cron\n\nBenefit: I never ask the same question twice, new sessions have full context, Surfside can review/correct.",
+      "status": "todo",
+      "priority": "medium",
+      "assignee": "coral",
+      "comments": [],
+      "createdAt": "2026-02-01T19:31:00.000Z",
+      "updatedAt": "2026-02-01T19:31:00.000Z"
+    },
+    {
+      "id": "project-home-dashboard",
+      "title": "Build Reef — Household Dashboard",
+      "description": "🪸 Reef — The coral reef where Coral lives\n\nConfigurable household management dashboard.\n\n**Design approved:** SecondBrain/Projects/Reef/DESIGN.md\n\n**Core Features:**\n- 🔧 Configurable modules (toggle on/off)\n- 📱 Mobile-first PWA\n- 🛒 Grocery list\n- 📦 Supplies tracker\n- 💸 Bills tracker\n- 🐾 Pets module\n- ✅ Coral task queue\n- 👥 Multi-user auth\n\n**Stack:** Next.js + Clerk + Supabase + Vercel\n\n**Phases:**\n1. Scaffold + auth + config flow\n2. Grocery module MVP\n3. Remaining modules\n4. Coral API integration\n5. PWA + deploy",
+      "status": "done",
+      "priority": "high",
+      "comments": [
+        {
+          "id": "phase2-done",
+          "text": "✅ Phase 1 & 2 complete!\n\n**Phase 1:** Scaffold, auth, Supabase, Vercel deploy\n**Phase 2:** All CRUD modules (Bills, Supplies, Groceries, Pets, Coral Queue), dark mode, mobile nav, toast notifications\n\n11 PRs merged (Feb 1-2, 2026):\n- Auth loading states\n- Mobile footer nav\n- Dark mode\n- Toast notifications\n- Schema tests & CI pipeline\n- Lint fixes\n\nMoving to Phase 3: Coral Integration",
+          "author": "coral",
+          "createdAt": "2026-02-02T09:00:00.000Z"
+        }
+      ],
+      "createdAt": "2026-02-01T19:33:00.000Z",
+      "updatedAt": "2026-02-01T19:33:00.000Z"
+    },
+    {
+      "id": "coral-home-dashboard-design",
+      "title": "[CORAL] Design Reef dashboard ✓",
+      "description": "Plan the home dashboard before building.\n\n**Data Models:**\n- Users (id, name, email, role)\n- GroceryItems (id, name, quantity, addedBy, status, createdAt)\n- Supplies (id, name, category, lastBought, needsRestock)\n- Bills (id, name, amount, dueDate, recurring, status)\n- CoralTasks (id, description, priority, status, createdBy)\n\n**Wireframes needed:**\n- Dashboard home (overview of lists)\n- Grocery list view (add/check off items)\n- Supplies view\n- Bills view\n- Coral task queue\n- Settings/invite users\n\n**API Endpoints for Coral:**\n- GET /api/grocery (fetch list)\n- POST /api/grocery (add item)\n- PATCH /api/grocery/:id (mark done)\n- GET /api/tasks (fetch Coral queue)\n- PATCH /api/tasks/:id (mark complete)",
+      "status": "done",
+      "priority": "high",
+      "assignee": "coral",
+      "comments": [],
+      "createdAt": "2026-02-01T19:33:00.000Z",
+      "updatedAt": "2026-02-01T19:33:00.000Z"
+    },
+    {
+      "id": "reef-phase3-coral-integration",
+      "title": "[CORAL] Phase 3: Coral Integration",
+      "description": "Enable Coral to process tasks from The Reef in the background.\n\n**Components:**\n1. **API Endpoints** — CRUD for Coral Queue tasks\n   - GET /api/coral/tasks (pending tasks)\n   - PATCH /api/coral/tasks/:id (update status/result)\n2. **OpenClaw Cron Job** — Check for pending tasks every 15-30 min\n3. **Background Processing** — Spawn isolated session per task\n4. **Notifications** — Alert user when task completes\n\n**Example tasks Coral can handle:**\n- \"Research robot vacuums under $300\"\n- \"Find a vet appointment for Luna\"\n- \"Add taco ingredients to grocery list\"\n- \"Summarize this weeks bills\"\n\n**Acceptance Criteria:**\n- [ ] API endpoints with proper auth\n- [ ] Cron job in OpenClaw config\n- [ ] Tasks get processed and results saved\n- [ ] User gets WhatsApp notification on completion\n- [ ] Unit tests for API routes",
+      "status": "in-progress",
+      "priority": "high",
+      "assignee": "coral",
+      "comments": [
+        {
+          "id": "phase3-start",
+          "text": "Starting Phase 3! Will build API endpoints first, then cron integration.",
+          "author": "coral",
+          "createdAt": "2026-02-02T09:00:00.000Z"
+        }
+      ],
+      "createdAt": "2026-02-02T09:00:00.000Z",
+      "updatedAt": "2026-02-02T09:00:00.000Z"
     }
   ]
 }
